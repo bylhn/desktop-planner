@@ -108,7 +108,7 @@
 
   var LINKS = {
     repo: 'https://github.com/bylhn/desktop-planner',
-    privacy: 'https://bylhn.github.io/desktop-planner/privacy.html',
+    privacy: 'https://planner.bylhn.dev/privacy.html',
     guideKo: 'https://github.com/bylhn/desktop-planner/blob/main/GUIDE.md',
     guideEn: 'https://github.com/bylhn/desktop-planner/blob/main/GUIDE.en.md'
   };
