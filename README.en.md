@@ -62,7 +62,7 @@ Check off fixed daily routines and each day's to-dos, and look back on your prog
 
 ### Signing in with Google
 
-This personal project hasn't gone through Google's app review yet, so you'll see **"Google hasn't verified this app"**. Click **Advanced → Go to Desktop Planner** and allow. The app only **reads** your calendar and keeps events on your computer — see the [privacy policy](PRIVACY.md).
+Desktop Planner has **passed Google's OAuth app verification**, so you sign in without any warning screen: pick your account and click Allow. The app only changes events you add, edit or delete in the Month view, and keeps events on your computer — see the [privacy policy](PRIVACY.md).
 
 ### Finding an iCal link
 

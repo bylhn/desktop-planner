@@ -102,9 +102,8 @@ Events you add to Google Calendar on your phone show up in the planner, and even
 ### Google Calendar
 1. ⚙ Settings → **Sign in with Google**.
 2. Choose your account in the browser that opens.
-3. If you see **"Google hasn't verified this app"**, click **Advanced → Go to Desktop Planner**. The app hasn't been through Google's review yet.
-4. **Allow** access; when "Google Calendar is connected" appears, you're done.
-5. Your calendars appear in Settings — tick the ones to show (holiday calendars included).
+3. **Allow** access; when "Google Calendar is connected" appears, you're done.
+4. Your calendars appear in Settings — tick the ones to show (holiday calendars included).
 - **↻ Sync** refreshes now; **Disconnect** signs out and revokes access.
 
 ### Adding events from the planner
@@ -186,8 +185,8 @@ Yes. Everything is in `%APPDATA%\desktop-planner\planner-data.json`; closing the
 **My records seem to be gone.**
 The planner keeps a dated backup every day in `%APPDATA%\desktop-planner\backups` (last 30 days). If the data file is deleted or damaged, the newest backup is restored automatically the next time it starts. To roll back by hand: tray icon → **More → Open data & backup folder**, end **Desktop Planner** in Task Manager (Ctrl+Shift+Esc), copy the `backups\planner-data-DATE.json` you want over `planner-data.json`, then start the planner again.
 
-**Google says "unverified app". Is it safe?**
-It appears because this personal project hasn't been reviewed by Google yet. The app shows your calendar and only changes events you add, edit or delete in the Month view. Events and tokens stay on your computer. → [Privacy policy](PRIVACY.md)
+**Is signing in with Google safe?**
+Yes. Desktop Planner has passed Google's OAuth app verification (December 2026). The app shows your calendar and only changes events you add, edit or delete in the Month view. Events and tokens stay on your computer. → [Privacy policy](PRIVACY.md)
 
 **How do I disconnect Google?**
 ⚙ Settings → Google Calendar → **Disconnect**, or remove Desktop Planner at [Google Account permissions](https://myaccount.google.com/permissions).
