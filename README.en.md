@@ -112,6 +112,12 @@ npm test
 
 Covers the Google calls (faked responses), reminders, auto-update logic and the real app UI (the web demo, clicked through in Chrome). No packages needed, just Node.js 22+ and Chrome (`CHROME_PATH` if it lives elsewhere). Runs automatically on every push to GitHub.
 
+## Code signing policy
+
+- **Builds:** installers are built automatically on GitHub Actions from the source code in this repository ([release.yml](.github/workflows/release.yml)).
+- **Team roles:** this is a one-person project. [bylhn](https://github.com/bylhn) is the author, reviewer and approver. Changes from others (pull requests) are merged only after bylhn reviews them, and bylhn approves every release signing request.
+- **Privacy:** this program will not transfer any information to other networked systems unless specifically requested by the user or the person installing or operating it (Google Calendar and iCal sync). → [Privacy policy](https://planner.bylhn.dev/privacy.html)
+
 ## License
 
 [MIT](LICENSE)

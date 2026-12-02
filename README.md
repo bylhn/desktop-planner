@@ -110,6 +110,12 @@ npm test
 
 Google 연동(가짜 응답), 알림, 자동 업데이트 로직과 실제 앱 화면(체험판을 Chrome으로 직접 눌러 봄)을 확인해요. 설치할 패키지는 없고 Node.js 22 이상과 Chrome만 있으면 돼요(Chrome 위치가 다르면 `CHROME_PATH`). GitHub에 올릴 때마다 자동으로 돌아가요.
 
+## 코드 서명 정책 (Code signing policy)
+
+- **빌드:** 설치 파일은 이 저장소의 소스 코드로 GitHub Actions에서 자동으로 만들어져요([release.yml](.github/workflows/release.yml)).
+- **팀 역할:** 1인 프로젝트예요. 작성자·검토자·승인자 모두 [bylhn](https://github.com/bylhn)이에요. 다른 사람이 보낸 변경(PR)은 bylhn이 검토한 뒤에만 합치고, 설치 파일 서명은 릴리스마다 bylhn이 직접 승인해요.
+- **개인정보:** 이 프로그램은 사용자가 직접 요청한 경우(Google 캘린더·iCal 연동)를 빼고는 어떤 정보도 다른 네트워크 시스템으로 보내지 않아요. → [개인정보처리방침](https://planner.bylhn.dev/privacy.html)
+
 ## 라이선스
 
 [MIT](LICENSE)
