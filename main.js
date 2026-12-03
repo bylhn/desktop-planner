@@ -8,6 +8,7 @@ const google = require('./google');
 let SetWindowPos = null;
 let SetWindowCompositionAttribute = null;
 let koffi = null;
+let keybd_event = null;
 try {
   koffi = require('koffi');
   const user32 = koffi.load('user32.dll');
@@ -15,6 +16,7 @@ try {
   koffi.struct('ACCENT_POLICY', { AccentState: 'int', AccentFlags: 'int', GradientColor: 'uint32_t', AnimationId: 'int' });
   koffi.struct('WINCOMPATTRDATA', { Attrib: 'int', pvData: 'ACCENT_POLICY *', cbData: 'size_t' });
   SetWindowCompositionAttribute = user32.func('bool __stdcall SetWindowCompositionAttribute(intptr_t hWnd, WINCOMPATTRDATA *data)');
+  keybd_event = user32.func('void __stdcall keybd_event(uint8_t bVk, uint8_t bScan, uint32_t dwFlags, uintptr_t dwExtraInfo)');
 } catch (e) {
   console.error('koffi load failed, bottom pinning disabled', e);
 }
@@ -228,6 +230,21 @@ function bringToFront() {
   setTimeout(() => { if (peeking && !win.isFocused()) setTimeout(endPeek, 8000); }, 600);
   buildTrayMenu();
 }
+// Desktop icon / Start menu / tray click. With the "minimize other windows" option on, it presses
+// Win+D (Show desktop) instead: other windows go down and the planner stays on the desktop
+// (the 'minimize' handler restores it). Clicking again toggles Win+D back, restoring the windows.
+function iconClick() {
+  if (!win) return;
+  if (!data.settings.minimizeOthers || !keybd_event) return bringToFront();
+  syncOnShow();
+  if (!win.isVisible()) win.showInactive();
+  const VK_LWIN = 0x5b, VK_D = 0x44, KEYUP = 0x2;
+  try {
+    keybd_event(VK_LWIN, 0, 0, 0); keybd_event(VK_D, 0, 0, 0);
+    keybd_event(VK_D, 0, KEYUP, 0); keybd_event(VK_LWIN, 0, KEYUP, 0);
+  } catch (e) { console.error('Win+D failed', e); return bringToFront(); }
+  buildTrayMenu();
+}
 function endPeek() {
   if (!peeking || !win || win.isDestroyed()) return;
   peeking = false;
@@ -351,11 +368,11 @@ function setLocked(locked) {
 if (!process.env.PLANNER_DATA && !app.requestSingleInstanceLock()) {
   app.quit();
 } else {
-  app.on('second-instance', () => bringToFront());
+  app.on('second-instance', () => iconClick());
   app.whenReady().then(() => {
     createWindow();
     tray = new Tray(trayIcon());
-    tray.on('click', () => bringToFront());
+    tray.on('click', () => iconClick());
     buildTrayMenu();
   });
 }
