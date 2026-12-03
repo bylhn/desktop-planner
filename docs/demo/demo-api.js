@@ -154,19 +154,30 @@
     var row = b.closest('.ev, .item'), name = row && (row.querySelector('.en, .txt') || {}).textContent;
     if (!name || b.classList.contains('on')) return; // it was on: this click turns it off
     setTimeout(function () {
-      var box = document.getElementById('demoToast');
-      if (!box) {
-        box = document.createElement('div'); box.id = 'demoToast';
-        box.style.cssText = 'position:fixed;right:14px;bottom:14px;z-index:99;width:300px;padding:12px 14px;border-radius:10px;background:rgba(32,32,40,.96);color:#fff;font-size:12.5px;line-height:1.5;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:opacity .3s';
-        document.body.appendChild(box);
-      }
       var lead = (db.settings.remindLead === undefined ? 5 : db.settings.remindLead);
-      box.innerHTML = '<div style="opacity:.7;font-size:11px">Desktop Planner · ' + L('미리보기', 'preview') + '</div><b style="display:block;margin:2px 0">🔔 ' + name.replace(/[<&>]/g, '') + '</b>' +
-        L('실제 앱에서는 시작 ' + lead + '분 전에 이렇게 소리 없이 알려 줘요.', 'The real app shows this silently ' + lead + ' minutes before it starts.');
-      box.style.opacity = '1';
-      clearTimeout(box._t); box._t = setTimeout(function () { box.style.opacity = '0'; }, 4000);
+      demoToast('🔔 ' + name.replace(/[<&>]/g, ''),
+        L('실제 앱에서는 시작 ' + lead + '분 전에 이렇게 소리 없이 알려 줘요.', 'The real app shows this silently ' + lead + ' minutes before it starts.'));
     }, 0);
   }, true);
+
+  // "Icon click minimizes other windows" only works in the installed app; say so when it's turned on.
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest || !e.target.closest('#minOthersOn')) return;
+    demoToast(L('설치한 앱에서 동작해요', 'Works in the installed app'),
+      L('바탕화면·트레이 아이콘을 누르면 다른 창이 모두 내려가고 플래너만 보여요. 한 번 더 누르면 다시 올라와요.', 'Clicking the desktop or tray icon minimizes all other windows so only the planner shows. Click again to bring them back.'));
+  }, true);
+
+  function demoToast(title, body) {
+    var box = document.getElementById('demoToast');
+    if (!box) {
+      box = document.createElement('div'); box.id = 'demoToast';
+      box.style.cssText = 'position:fixed;right:14px;bottom:14px;z-index:99;width:300px;padding:12px 14px;border-radius:10px;background:rgba(32,32,40,.96);color:#fff;font-size:12.5px;line-height:1.5;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:opacity .3s';
+      document.body.appendChild(box);
+    }
+    box.innerHTML = '<div style="opacity:.7;font-size:11px">Desktop Planner · ' + L('미리보기', 'preview') + '</div><b style="display:block;margin:2px 0">' + title + '</b>' + body;
+    box.style.opacity = '1';
+    clearTimeout(box._t); box._t = setTimeout(function () { box.style.opacity = '0'; }, 4500);
+  }
 
   // lets the homepage reset the demo
   addEventListener('message', function (e) {
