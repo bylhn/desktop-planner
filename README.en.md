@@ -11,7 +11,7 @@ Check off fixed daily routines and each day's to-dos, and look back on your prog
   </a>
 </p>
 <p align="center"><sub>Windows 10/11 (64-bit) · Free · No account needed · 📖 <a href="GUIDE.en.md">User guide</a> · 🌐 <a href="https://planner.bylhn.dev/">Website</a></sub></p>
-<p align="center">▶ <a href="https://planner.bylhn.dev/#try"><b>Try it in your browser — no install</b></a></p>
+<p align="center">▶ <a href="https://planner.bylhn.dev/#try"><b>Try it in your browser — no install</b></a> · 📄 <a href="https://planner.bylhn.dev/DesktopPlanner-guide-en.pdf">Install &amp; user guide PDF</a></p>
 <p align="center"><sub>The demo lets you check off to-dos and routines, add, edit and delete (and undo) calendar events, preview 🔔 reminders and open the dashboard.</sub></p>
 
 > The app is available in **English and Korean**. It follows your Windows language, and you can switch any time in ⚙ Settings → Language.
