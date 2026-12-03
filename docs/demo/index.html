@@ -344,6 +344,9 @@
   <div class="row"><button id="lightInk" data-i18n="inkDark"></button><button id="darkInk" data-i18n="inkLight"></button></div>
   <label data-i18n="blur"></label>
   <div class="row"><button id="blurOn" data-i18n="on"></button><button id="blurOff" data-i18n="off"></button></div>
+  <label data-i18n="minOthers"></label>
+  <div class="row"><button id="minOthersOn" data-i18n="on"></button><button id="minOthersOff" data-i18n="off"></button></div>
+  <div class="hint" data-i18n="minOthersHint"></div>
   <label data-i18n="remTitle"></label>
   <div class="row" id="remLead"><button data-m="5"></button><button data-m="10"></button><button data-m="30"></button><button data-m="-1" data-i18n="off"></button></div>
   <div class="hint" data-i18n="remHint"></div>
@@ -467,7 +470,7 @@
   </section>
 </main>
 
-<script src="demo-api.js?v=1.5.3"></script>
+<script src="demo-api.js?v=1.5.4"></script>
 <script>
 /* ---------- i18n ---------- */
 const MON_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -478,6 +481,7 @@ const STR = {
     prev: '이전', next: '다음', today: '오늘', viewDay: '하루', viewMonth: '달력', settings: '설정',
     opacity: '배경 투명도', inkColor: '글씨 색', inkDark: '어두운 글씨', inkLight: '밝은 글씨',
     blur: '배경 흐림', on: '켜기', off: '끄기', language: '언어 / Language',
+    minOthers: '아이콘 누르면 다른 창 모두 내리기', minOthersHint: '바탕화면·트레이 아이콘을 누르면 다른 창이 모두 내려가고 플래너만 보여요. 한 번 더 누르면 창이 다시 올라와요.',
     remTitle: '알림 (🔔 누른 일정·할 일만)', remMin: (m) => `${m}분 전`, remHint: '시간이 있는 일정·할 일에 마우스를 올려 🔔를 누르면 소리 없이 Windows 알림이 떠요.',
     remOn: (m) => m < 0 ? '알림 켜기 (지금은 설정에서 알림이 꺼져 있어요)' : `${m}분 전에 알림 받기`, remOff: '알림 끄기',
     remAddOff: (m) => m < 0 ? '추가할 때 알림 켜기' : `켜고 추가하면 ${m}분 전에 알림`, remAddOn: '알림 켜짐 — 시간을 적어야 울려요',
@@ -541,6 +545,7 @@ const STR = {
     prev: 'Previous', next: 'Next', today: 'Today', viewDay: 'Day', viewMonth: 'Month', settings: 'Settings',
     opacity: 'Background opacity', inkColor: 'Text color', inkDark: 'Dark text', inkLight: 'Light text',
     blur: 'Background blur', on: 'On', off: 'Off', language: 'Language / 언어',
+    minOthers: 'Icon click minimizes other windows', minOthersHint: 'Clicking the desktop or tray icon minimizes all other windows so only the planner shows. Click again to bring them back.',
     remTitle: 'Reminders (only items you 🔔)', remMin: (m) => `${m} min`, remHint: 'Hover an event or to-do with a time and click 🔔 to get a silent Windows notification before it starts.',
     remOn: (m) => m < 0 ? 'Remind me (reminders are off in Settings)' : `Remind me ${m} min before`, remOff: 'Turn off reminder',
     remAddOff: (m) => m < 0 ? 'Remind me when added' : `Turn on to be reminded ${m} min before`, remAddOn: 'Reminder on — needs a time',
@@ -1455,6 +1460,8 @@ $('lightInk').onclick = () => { settings.dark = false; applySettings(); persist(
 $('darkInk').onclick = () => { settings.dark = true; applySettings(); persist(); };
 $('blurOn').onclick = () => { settings.blur = true; applySettings(); persist(); };
 $('blurOff').onclick = () => { settings.blur = false; applySettings(); persist(); };
+$('minOthersOn').onclick = () => { settings.minimizeOthers = true; applySettings(); persist(); };
+$('minOthersOff').onclick = () => { settings.minimizeOthers = false; applySettings(); persist(); };
 const setLang = (l) => { settings.lang = l; applyLang(); persist(); render(); };
 $('langKo').onclick = () => setLang('ko');
 $('langEn').onclick = () => setLang('en');
@@ -1486,6 +1493,8 @@ function applySettings() {
   $('darkInk').classList.toggle('on', !!settings.dark);
   $('blurOn').classList.toggle('on', settings.blur !== false);
   $('blurOff').classList.toggle('on', settings.blur === false);
+  $('minOthersOn').classList.toggle('on', settings.minimizeOthers === true);
+  $('minOthersOff').classList.toggle('on', settings.minimizeOthers !== true);
   $('autoUpdOn').classList.toggle('on', settings.autoUpdate !== false);
   $('autoUpdOff').classList.toggle('on', settings.autoUpdate === false);
   $('autoUpdHint').textContent = t(settings.autoUpdate === false ? 'autoUpdHintOff' : 'autoUpdHintOn');
