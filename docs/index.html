@@ -8,6 +8,14 @@
 <meta name="theme-color" content="#0b0a1f">
 <meta name="google-site-verification" content="opU0RdDezIwDbnXT_ITN0EgizJ1FJ3KVwspSYVRoC4M" />
 <link rel="icon" href="icon.png">
+<script>
+  // language: ?lang= → saved choice → browser language. Set before paint so nothing flickers.
+  (function () {
+    var q = (location.search.match(/[?&]lang=(ko|en)/) || [])[1], s = null;
+    try { s = localStorage.getItem('dp-lang'); } catch (e) {}
+    document.documentElement.lang = q || s || ((navigator.language || '').toLowerCase().indexOf('ko') === 0 ? 'ko' : 'en');
+  })();
+</script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
   :root {
@@ -190,9 +198,18 @@
     .p-month { left:-10%; } .p-dash { right:-10%; }
   }
   .brand { white-space:nowrap; }
+  /* language switch */
+  html[lang="ko"] [data-l="en"], html[lang="en"] [data-l="ko"] { display:none !important; }
+  .hright { display:flex; align-items:center; gap:10px; }
+  .lang-sw { flex:none; display:inline-flex; padding:3px; border-radius:99px; background:var(--glass); border:1px solid var(--line); }
+  .lang-sw button { font:inherit; border:0; background:none; cursor:pointer; padding:4px 10px; border-radius:99px; font-size:12.5px; font-weight:700; color:var(--soft); }
+  .lang-sw button[aria-pressed="true"] { background:linear-gradient(135deg,var(--accent),#6b5cff); color:#fff; }
+  .lang-sw button:focus-visible { outline:2px solid var(--accent2); outline-offset:2px; }
   @media (max-width:520px) {
     nav a.opt2 { display:none; }
     nav a { font-size:13px; padding:6px 7px; }
+    nav a.opt3 { display:none; }
+    .lang-sw button { padding:4px 8px; }
     .brand { font-size:15px; }
     .chip.c2 { display:none; }
     section { padding-top:72px; }
@@ -213,29 +230,36 @@
 <header>
   <div class="wrap">
     <a class="brand" href="./"><img src="icon.png" alt="">Desktop Planner</a>
-    <nav><a href="#try">체험하기</a><a class="opt" href="#features">기능</a><a class="opt" href="#calendar">달력 사용법</a><a class="opt2" href="#google">Google 캘린더</a><a href="privacy.html">개인정보처리방침</a><a href="https://github.com/bylhn/desktop-planner">GitHub</a></nav>
+    <div class="hright">
+      <nav data-l="ko"><a href="#try">체험하기</a><a class="opt" href="#features">기능</a><a class="opt" href="#calendar">달력 사용법</a><a class="opt2" href="#google">Google 캘린더</a><a class="opt3" href="privacy.html">개인정보처리방침</a><a class="opt3" href="https://github.com/bylhn/desktop-planner">GitHub</a></nav>
+      <nav data-l="en"><a href="#try">Try it</a><a class="opt" href="#features">Features</a><a class="opt" href="#calendar">Calendar</a><a class="opt2" href="#google">Google Calendar</a><a class="opt3" href="privacy.html#en">Privacy</a><a class="opt3" href="https://github.com/bylhn/desktop-planner">GitHub</a></nav>
+      <div class="lang-sw" role="group" aria-label="Language"><button type="button" data-set="ko" aria-pressed="false">KO</button><button type="button" data-set="en" aria-pressed="false">EN</button></div>
+    </div>
   </div>
 </header>
 
 <div class="wrap hero">
-  <a class="pill" id="verPill" href="https://github.com/bylhn/desktop-planner/releases/latest"><b>NEW</b><span>🔔 골라서 받는 일정 알림</span></a>
-  <h1>바탕화면에 붙어 있는<br><span class="grad">나만의 스터디 플래너</span></h1>
-  <p class="lead">Desktop Planner는 Windows 바탕화면에 투명하게 떠 있는 플래너예요. 앱을 열지 않아도 오늘의 루틴과 할 일, 캘린더 일정이 늘 보이고, 체크한 기록은 그래프로 쌓여요.</p>
+  <a class="pill" id="verPill" href="https://github.com/bylhn/desktop-planner/releases/latest"><b>NEW</b><span data-l="ko">🔔 골라서 받는 일정 알림</span><span data-l="en">🔔 Reminders for just the events you pick</span></a>
+  <h1 data-l="ko">바탕화면에 붙어 있는<br><span class="grad">나만의 스터디 플래너</span></h1>
+  <h1 data-l="en">A study planner<br><span class="grad">pinned to your desktop</span></h1>
+  <p class="lead" data-l="ko">Desktop Planner는 Windows 바탕화면에 투명하게 떠 있는 플래너예요. 앱을 열지 않아도 오늘의 루틴과 할 일, 캘린더 일정이 늘 보이고, 체크한 기록은 그래프로 쌓여요.</p>
+  <p class="lead" data-l="en">Desktop Planner sits transparently on your Windows desktop. Without opening any app, you always see today's routines, to-dos and calendar events, and everything you check off builds up into charts.</p>
   <div class="cta">
-    <a class="btn" href="https://github.com/bylhn/desktop-planner/releases/latest/download/DesktopPlanner-Setup.exe">⬇ Windows용 무료 다운로드</a>
-    <a class="btn ghost" href="#try">▶ 웹에서 바로 써 보기</a>
+    <a class="btn" href="https://github.com/bylhn/desktop-planner/releases/latest/download/DesktopPlanner-Setup.exe"><span data-l="ko">⬇ Windows용 무료 다운로드</span><span data-l="en">⬇ Free download for Windows</span></a>
+    <a class="btn ghost" href="#try"><span data-l="ko">▶ 웹에서 바로 써 보기</span><span data-l="en">▶ Try it in your browser</span></a>
   </div>
-  <div class="sub">Windows 10/11 · 무료 · 오픈소스 (MIT) · <a href="https://github.com/bylhn/desktop-planner/blob/main/GUIDE.md">사용 설명서</a> · <a href="DesktopPlanner-guide.pdf" target="_blank" rel="noopener">설치 가이드 PDF</a> · <a href="DesktopPlanner-guide-en.pdf" target="_blank" rel="noopener" lang="en">English guide (PDF)</a></div>
+  <div class="sub" data-l="ko">Windows 10/11 · 무료 · 오픈소스 (MIT) · <a href="https://github.com/bylhn/desktop-planner/blob/main/GUIDE.md">사용 설명서</a> · <a href="DesktopPlanner-guide.pdf" target="_blank" rel="noopener">설치 가이드 PDF</a></div>
+  <div class="sub" data-l="en">Windows 10/11 · Free · Open source (MIT) · <a href="https://github.com/bylhn/desktop-planner/blob/main/GUIDE.en.md">User guide</a> · <a href="DesktopPlanner-guide-en.pdf" target="_blank" rel="noopener">Install guide (PDF)</a></div>
 
   <div class="scene" id="scene">
     <div class="stage" id="stage">
       <div class="glow"></div>
-      <figure class="panel p-month"><img src="guide/ko-month.png" alt="달력 화면" loading="lazy"></figure>
-      <figure class="panel p-dash"><img src="screenshot-dashboard.png" alt="달성 대시보드" loading="lazy"></figure>
-      <figure class="panel p-day"><img src="screenshot-day.png" alt="Desktop Planner 하루 화면"></figure>
-      <div class="chip c1"><i>✅</i>오늘 할 일 3개 완료</div>
-      <div class="chip c2"><i>📅</i>폰 일정과 자동 동기화</div>
-      <div class="chip c3"><i>🔥</i>7일 연속 달성</div>
+      <figure class="panel p-month"><img src="guide/ko-month.png" data-ko="guide/ko-month.png" data-en="guide/en-month.png" alt="Month view" loading="lazy"></figure>
+      <figure class="panel p-dash"><img src="screenshot-dashboard.png" data-ko="screenshot-dashboard.png" data-en="screenshot-dashboard-en.png" alt="Dashboard" loading="lazy"></figure>
+      <figure class="panel p-day"><img src="screenshot-day.png" data-ko="screenshot-day.png" data-en="screenshot-day-en.png" alt="Desktop Planner day view"></figure>
+      <div class="chip c1"><i>✅</i><span data-l="ko">오늘 할 일 3개 완료</span><span data-l="en">3 to-dos done today</span></div>
+      <div class="chip c2"><i>📅</i><span data-l="ko">폰 일정과 자동 동기화</span><span data-l="en">Synced with your phone</span></div>
+      <div class="chip c3"><i>🔥</i><span data-l="ko">7일 연속 달성</span><span data-l="en">7-day streak</span></div>
     </div>
   </div>
 </div>
@@ -243,9 +267,11 @@
 <div class="wrap">
   <section id="try" class="reveal">
     <div class="kicker">Try it</div>
-    <h2>설치 전에 여기서 바로 써 보세요</h2>
-    <p class="desc">진짜 앱 화면 그대로예요. 할 일을 추가하고 체크하고, 달력에서 일정을 넣고 고치고 지워 보세요.</p>
-    <ul class="tries">
+    <h2 data-l="ko">설치 전에 여기서 바로 써 보세요</h2>
+    <h2 data-l="en">Try it here before you install</h2>
+    <p class="desc" data-l="ko">진짜 앱 화면 그대로예요. 할 일을 추가하고 체크하고, 달력에서 일정을 넣고 고치고 지워 보세요.</p>
+    <p class="desc" data-l="en">This is the real app. Add and check off to-dos, and add, edit and delete events in the Month view.</p>
+    <ul class="tries" data-l="ko">
       <li><b>할 일 추가</b>입력칸에 <span class="scope">15:00 운동</span> 쓰고 Enter</li>
       <li><b>달력 보기</b>오른쪽 위 <b class="in">달력</b> → 날짜 클릭</li>
       <li><b>여러 날 일정</b>달력에서 날짜를 끌어서 선택</li>
@@ -254,21 +280,33 @@
       <li><b>🔔 알림</b>시간 있는 일정에 마우스 → 🔔 누르기</li>
       <li><b>대시보드</b>오른쪽 아래 📊 스위치 켜기</li>
     </ul>
+    <ul class="tries" data-l="en">
+      <li><b>Add a to-do</b>Type <span class="scope">15:00 Gym</span> and press Enter</li>
+      <li><b>Month view</b><b class="in">Month</b> at the top right → click a date</li>
+      <li><b>Multi-day event</b>Drag across dates in the Month view</li>
+      <li><b>Edit an event</b>Click a date → click the event title</li>
+      <li><b>Delete and undo</b>An event's ✕ → <b class="in">Undo</b> below</li>
+      <li><b>🔔 Reminder</b>Hover a timed event → click 🔔</li>
+      <li><b>Dashboard</b>Turn on the 📊 switch at the bottom right</li>
+    </ul>
     <div class="demo-frame">
-      <div class="demo-bar"><i></i><i></i><i></i><span>Desktop Planner · 체험판</span></div>
-      <div class="demo-view" id="demoView"><iframe id="demo" src="demo/index.html?v=1.5.4" title="Desktop Planner 체험판" loading="lazy"></iframe><a class="demo-open" href="demo/index.html?v=1.5.4" target="_blank" rel="noopener"><span>▶ 탭해서 크게 써 보기</span></a></div>
+      <div class="demo-bar"><i></i><i></i><i></i><span><span data-l="ko">Desktop Planner · 체험판</span><span data-l="en">Desktop Planner · demo</span></span></div>
+      <div class="demo-view" id="demoView"><iframe id="demo" src="demo/index.html?v=1.5.4" title="Desktop Planner demo" loading="lazy"></iframe><a class="demo-open" id="demoOpen" href="demo/index.html?v=1.5.4" target="_blank" rel="noopener"><span><span data-l="ko">▶ 탭해서 크게 써 보기</span><span data-l="en">▶ Tap to open full size</span></span></a></div>
     </div>
     <div class="demo-tools">
-      <p>체험판 기록은 이 브라우저에만 저장되고, 일정은 체험용 가짜 캘린더에 들어가요.</p>
-      <div class="acts"><button class="mini-btn" id="demoReset" type="button">↺ 처음부터</button><a class="mini-btn" href="demo/index.html?v=1.5.4" target="_blank" rel="noopener">⤢ 크게 열기</a></div>
+      <p data-l="ko">체험판 기록은 이 브라우저에만 저장되고, 일정은 체험용 가짜 캘린더에 들어가요.</p>
+      <p data-l="en">Demo data stays in this browser only, and events go into a pretend demo calendar.</p>
+      <div class="acts"><button class="mini-btn" id="demoReset" type="button"><span data-l="ko">↺ 처음부터</span><span data-l="en">↺ Start over</span></button><a class="mini-btn" id="demoBig" href="demo/index.html?v=1.5.4" target="_blank" rel="noopener"><span data-l="ko">⤢ 크게 열기</span><span data-l="en">⤢ Open full size</span></a></div>
     </div>
   </section>
 
   <section id="features" class="reveal">
     <div class="kicker">Features</div>
-    <h2>필요한 건 다 있고, 거슬리는 건 없어요</h2>
-    <p class="desc">바탕화면 한쪽에 조용히 붙어 있다가, 보고 싶을 때 바로 보여요.</p>
-    <div class="grid">
+    <h2 data-l="ko">필요한 건 다 있고, 거슬리는 건 없어요</h2>
+    <h2 data-l="en">Everything you need, nothing in the way</h2>
+    <p class="desc" data-l="ko">바탕화면 한쪽에 조용히 붙어 있다가, 보고 싶을 때 바로 보여요.</p>
+    <p class="desc" data-l="en">It sits quietly on your desktop and shows up the moment you want it.</p>
+    <div class="grid" data-l="ko">
       <div class="card tilt"><div class="ic">📌</div><h3>바탕화면 고정</h3><p>다른 창 뒤, 바탕화면 위에 늘 떠 있어요. 배경화면이 비치는 유리 효과와 투명도 조절.</p></div>
       <div class="card tilt"><div class="ic">🔁</div><h3>고정 루틴</h3><p>매일 또는 정한 요일마다 다시 생기는 체크리스트로 습관을 관리해요.</p></div>
       <div class="card tilt"><div class="ic">✅</div><h3>오늘의 할 일</h3><p>그날만 할 일을 시간순으로. <span class="scope">14:00 회의</span>처럼 쓰면 자동 정렬돼요.</p></div>
@@ -278,14 +316,25 @@
       <div class="card tilt"><div class="ic">🛟</div><h3>기록은 안전하게</h3><p>매일 자동 백업(최근 30일). 파일이 깨지면 다음 실행 때 자동 복구되고, 트레이 아이콘은 항상 남아요.</p></div>
       <div class="card tilt"><div class="ic">🔄</div><h3>자동 업데이트 · 한/영</h3><p>새 버전은 알아서 받아 두고 다시 시작 한 번이면 적용돼요. 한국어·English는 설정에서 언제든 바꿔요.</p></div>
     </div>
+    <div class="grid" data-l="en">
+      <div class="card tilt"><div class="ic">📌</div><h3>Pinned to the desktop</h3><p>Always on the desktop, behind your other windows. A glass look that lets your wallpaper show through, with adjustable opacity.</p></div>
+      <div class="card tilt"><div class="ic">🔁</div><h3>Fixed routines</h3><p>Checklists that come back every day or on the weekdays you choose, to build habits.</p></div>
+      <div class="card tilt"><div class="ic">✅</div><h3>Today's to-dos</h3><p>One-off tasks for the day, in time order. Write <span class="scope">14:00 Meeting</span> and it sorts itself.</p></div>
+      <div class="card tilt"><div class="ic">📊</div><h3>Progress dashboard</h3><p>Streaks, a 30-day completion chart, a 20-week heat map and per-routine rates.</p></div>
+      <div class="card tilt"><div class="ic">📅</div><h3>Calendar sync</h3><p>Sign in with Google to see your phone's events, and events you add by clicking or dragging dates show up on your phone too. iCloud and Outlook iCal links work as well.</p></div>
+      <div class="card tilt"><div class="ic">🔔</div><h3>Reminders you choose</h3><p>Only events and to-dos you 🔔 get a silent Windows notification 5 minutes before (or 10 or 30).</p></div>
+      <div class="card tilt"><div class="ic">🛟</div><h3>Your data is safe</h3><p>Automatic daily backups (last 30 days). A damaged file is restored on the next start, and the tray icon always stays.</p></div>
+      <div class="card tilt"><div class="ic">🔄</div><h3>Auto-update · KO/EN</h3><p>New versions download by themselves and apply with one restart. Switch between Korean and English in Settings any time.</p></div>
+    </div>
   </section>
 
   <section id="calendar" class="reveal split-sec">
     <div class="split top">
       <div>
         <div class="kicker">Calendar</div>
-        <h2>달력에서 일정 다루기</h2>
-        <ul class="steps">
+        <h2 data-l="ko">달력에서 일정 다루기</h2>
+        <h2 data-l="en">Working with events in the Month view</h2>
+        <ul class="steps" data-l="ko">
           <li><b>날짜 한 번 클릭</b> — 아래에 그날 일정 칸이 열려요. 일정이 많으면 스크롤해서 볼 수 있어요. 같은 날짜를 다시 누르거나 맨 위 "오늘" 옆 같은 빈 곳을 누르면 닫히고 달력 전체가 보여요.</li>
           <li><b>날짜 두 번 클릭</b> — 그날의 하루 화면(루틴·할 일)으로 넘어가요. 열린 칸의 <b>하루 보기 →</b>로도 갈 수 있어요.</li>
           <li><b>할 일 보기</b> — 달력 칸에는 일정만 보여요. 날짜 옆 작은 <b>할 일 ▾</b> 버튼을 누르면 그날 할 일이 펼쳐지고 바로 체크할 수 있어요.</li>
@@ -298,38 +347,57 @@
           <li><b>폰과 동기화</b> — 폰에서 넣은 일정은 컴퓨터를 쓰는 동안 15분마다, 그리고 플래너를 다시 열 때 바로 받아와요.</li>
           <li><b>폰에 늦게 뜬다면</b> — 플래너에서 등록·수정한 일정은 Google에 바로 저장돼요. 폰의 절전(저전력) 모드를 끄면 반영되고, 그래도 안 되면 아이폰 <b>설정 → 캘린더 → 계정 → 데이터 가져오기</b>에서 업데이트 설정을 확인해 주세요.</li>
         </ul>
+        <ul class="steps" data-l="en">
+          <li><b>Click a date once</b> — that day's event panel opens below; scroll it if there are many events. Click the same date again, or an empty spot such as next to "Today" at the top, to close it and see the whole month.</li>
+          <li><b>Double-click a date</b> — jumps to that day's Day view (routines and to-dos). <b>Open day →</b> in the panel does the same.</li>
+          <li><b>See to-dos</b> — the month grid shows events only. Click the small <b>To-dos ▾</b> button next to the date to unfold that day's to-dos and check them off right there.</li>
+          <li><b>Add an event</b> — in the open panel, type <span class="scope">14:00 Meeting</span> (1 hour), <span class="scope">14:00-15:30 Study</span> (a time range) or <span class="scope">Mom's birthday</span> (all day) and press Add (Enter). It goes straight into Google Calendar and shows on your phone.</li>
+          <li><b>Several days at once (drag)</b> — press on a date and drag to another to select a range. With no time you get one all-day event across the range (e.g. a 3-day trip); with a time like <span class="scope">09:00 Workout</span> you get the same event on each day.</li>
+          <li><b>Edit</b> — click an event title to change its date, time and title in place. Remove the time to make it all-day; its 🔔 reminder follows the new time.</li>
+          <li><b>Delete</b> — hover an event and click ✕; it disappears from Google Calendar on your phone too. Clicked by mistake? <b>Undo</b> within 6 seconds.</li>
+          <li><b>🔔 Reminders</b> — hover a timed event and click 🔔 for a silent Windows notification 5 minutes before it starts. Turn on the 🔔 next to the input box when adding to set it from the start. Change how early in ⚙ Settings → Reminders.</li>
+          <li><b>Multi-day events</b> — events that pass midnight or span several days show on every day they cover. Editing or deleting from any day applies to the whole event.</li>
+          <li><b>Phone sync</b> — events added on your phone come in every 15 minutes while you use your PC, and right away when you reopen the planner.</li>
+          <li><b>Late on your phone?</b> — events you add or edit in the planner are saved to Google immediately. Turn off your phone's battery saver (low power) mode; if it's still late, on iPhone check <b>Settings → Calendar → Accounts → Fetch New Data</b>.</li>
+        </ul>
       </div>
-      <div class="tilt-img r"><figure><img src="guide/ko-month.png" alt="달력 화면" loading="lazy"></figure></div>
+      <div class="tilt-img r"><figure><img src="guide/ko-month.png" data-ko="guide/ko-month.png" data-en="guide/en-month.png" alt="Month view" loading="lazy"></figure></div>
     </div>
   </section>
 
   <section class="reveal split-sec">
     <div class="split">
-      <div class="tilt-img"><figure><img src="screenshot-dashboard.png" alt="달성 대시보드" loading="lazy"></figure></div>
+      <div class="tilt-img"><figure><img src="screenshot-dashboard.png" data-ko="screenshot-dashboard.png" data-en="screenshot-dashboard-en.png" alt="Dashboard" loading="lazy"></figure></div>
       <div>
         <div class="kicker">Dashboard</div>
-        <h2>기록이 쌓이면 보이는 것들</h2>
-        <p class="desc" style="margin:0">할 일과 루틴을 체크할 때마다 날짜별로 기록돼요. 대시보드에서 내가 얼마나 꾸준했는지, 어떤 루틴을 잘 지키는지 한눈에 확인하세요.</p>
+        <h2 data-l="ko">기록이 쌓이면 보이는 것들</h2>
+        <h2 data-l="en">What you see as your record grows</h2>
+        <p class="desc" style="margin:0" data-l="ko">할 일과 루틴을 체크할 때마다 날짜별로 기록돼요. 대시보드에서 내가 얼마나 꾸준했는지, 어떤 루틴을 잘 지키는지 한눈에 확인하세요.</p>
+        <p class="desc" style="margin:0" data-l="en">Every check-off is recorded by date. The dashboard shows at a glance how consistent you've been and which routines you keep up with.</p>
       </div>
     </div>
   </section>
 
   <section id="stats" class="reveal">
     <div class="kicker">By the numbers</div>
-    <h2>숫자로 보는 Desktop Planner</h2>
-    <p class="desc">하루 만에 첫 버전을 내고, 직접 쓰면서 계속 다듬고 있어요.</p>
+    <h2 data-l="ko">숫자로 보는 Desktop Planner</h2>
+    <h2 data-l="en">Desktop Planner in numbers</h2>
+    <p class="desc" data-l="ko">하루 만에 첫 버전을 내고, 직접 쓰면서 계속 다듬고 있어요.</p>
+    <p class="desc" data-l="en">The first version shipped within a day, and I keep polishing it as I use it myself.</p>
     <div class="stats">
-      <div class="card tilt stat"><b>11.25 09:25</b><span>만들기 시작</span><small>2026년</small></div>
-      <div class="card tilt stat"><b class="grad">22시간 50분</b><span>지금까지 만드는 데 쓴 시간</span><small>쉰 시간 빼고 · 첫 공개는 1시간 36분 만에</small></div>
-      <div class="card tilt stat"><b id="stAge">–</b><span>공개 후 지난 시간</span></div>
-      <div class="card tilt stat"><b id="stDl" data-n="">–</b><span>설치 파일 다운로드</span><small>자동 업데이트 포함</small></div>
-      <div class="card tilt stat"><b id="stRel">–</b><span>지금까지 낸 버전</span><small id="stLatest">&nbsp;</small></div>    </div>
+      <div class="card tilt stat"><b>11.25 09:25</b><span data-l="ko">만들기 시작</span><span data-l="en">Started building</span><small>2026</small></div>
+      <div class="card tilt stat"><b class="grad"><span data-l="ko">22시간 50분</span><span data-l="en">22 h 50 min</span></b><span data-l="ko">지금까지 만드는 데 쓴 시간</span><span data-l="en">Time spent building so far</span><small data-l="ko">쉰 시간 빼고 · 첫 공개는 1시간 36분 만에</small><small data-l="en">Excluding breaks · first release after 1 h 36 min</small></div>
+      <div class="card tilt stat"><b id="stAge">–</b><span data-l="ko">공개 후 지난 시간</span><span data-l="en">Since release</span></div>
+      <div class="card tilt stat"><b id="stDl" data-n="">–</b><span data-l="ko">설치 파일 다운로드</span><span data-l="en">Installer downloads</span><small data-l="ko">자동 업데이트 포함</small><small data-l="en">Including auto-updates</small></div>
+      <div class="card tilt stat"><b id="stRel">–</b><span data-l="ko">지금까지 낸 버전</span><span data-l="en">Versions released</span><small id="stLatest">&nbsp;</small></div>
+    </div>
   </section>
 
   <section id="google" class="reveal">
     <div class="kicker">Privacy</div>
-    <h2>Google 캘린더 데이터 사용 안내</h2>
-    <div class="google">
+    <h2 data-l="ko">Google 캘린더 데이터 사용 안내</h2>
+    <h2 data-l="en">How Google Calendar data is used</h2>
+    <div class="google" data-l="ko">
       <p style="margin-top:0">Desktop Planner는 사용자가 설정에서 <b>"Google로 로그인"</b>을 눌렀을 때만 Google 계정에 연결해요. 요청하는 권한과 사용 방식은 다음과 같아요.</p>
       <ul>
         <li><span class="scope">calendar.readonly</span> — 내 Google 캘린더의 일정 목록과 일정을 가져와 플래너의 "오늘의 할 일" 옆과 "다가오는 일정", 달력 화면에 표시해요.</li>
@@ -342,65 +410,99 @@
       </ul>
       <p style="margin-bottom:0">자세한 내용은 <a href="privacy.html">개인정보처리방침</a>을 확인하세요.</p>
     </div>
+    <div class="google" data-l="en">
+      <p style="margin-top:0">Desktop Planner connects to your Google account only when you click <b>"Sign in with Google"</b> in Settings. It requests these permissions and uses them as follows.</p>
+      <ul>
+        <li><span class="scope">calendar.readonly</span> — reads your calendar list and events to show them next to "Today's to-dos", in "Upcoming" and in the Month view.</li>
+        <li><span class="scope">calendar.events</span> — adds <b>the events you type yourself</b> in the Month view to Google Calendar, changes only the events you edit, and deletes only the events you choose to delete, so they show on your phone right away.</li>
+        <li><span class="scope">email</span> — used only to show which account is connected in Settings.</li>
+        <li>Events are stored <b>only on your computer</b> and are never sent to the developer or any third party. The app has no server.</li>
+        <li>No other events are ever changed.</li>
+        <li>Sign-in tokens are encrypted with Windows DPAPI and stored only on your computer; remove or revoke them any time with "Disconnect" in Settings.</li>
+        <li>Use of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.</li>
+      </ul>
+      <p style="margin-bottom:0">See the <a href="privacy.html#en">privacy policy</a> for details.</p>
+    </div>
   </section>
 
   <section class="reveal">
     <div class="kicker">Get started</div>
-    <h2>시작하기</h2>
-    <ol class="steps">
+    <h2 data-l="ko">시작하기</h2>
+    <h2 data-l="en">Get started</h2>
+    <ol class="steps" data-l="ko">
       <li><b>설치 파일 받기</b> — 위의 다운로드 버튼을 눌러 <code>DesktopPlanner-Setup.exe</code>를 실행하세요. "Windows의 PC 보호"가 뜨면 <b>추가 정보 → 실행</b>.</li>
       <li><b>루틴과 할 일 추가</b> — "고정 루틴"의 편집, 아래 입력칸에 할 일을 쓰고 Enter.</li>
       <li><b>(선택) 캘린더 연결</b> — ⚙ 설정 → Google로 로그인, 또는 iCal 주소 추가.</li>
     </ol>
-    <a class="pdf" href="DesktopPlanner-guide.pdf" target="_blank" rel="noopener">
+    <ol class="steps" data-l="en">
+      <li><b>Get the installer</b> — click the download button above and run <code>DesktopPlanner-Setup.exe</code>. If "Windows protected your PC" appears, click <b>More info → Run anyway</b>.</li>
+      <li><b>Add routines and to-dos</b> — click Edit next to "Fixed routines", and type to-dos in the box below and press Enter.</li>
+      <li><b>(Optional) Connect a calendar</b> — ⚙ Settings → Sign in with Google, or add an iCal link.</li>
+    </ol>
+    <a class="pdf" href="DesktopPlanner-guide.pdf" target="_blank" rel="noopener" data-l="ko">
       <span class="doc">PDF</span>
       <span><b>설치·사용 가이드 (PDF, 18쪽)</b><small>다운로드부터 설치, 사용법, 제거까지 화면 캡처로 한 단계씩 · 친구에게 보내기 좋아요</small></span>
       <span class="go">열기 →</span>
     </a>
-    <a class="pdf" href="DesktopPlanner-guide-en.pdf" target="_blank" rel="noopener" lang="en" style="margin-top:10px">
+    <a class="pdf" href="DesktopPlanner-guide-en.pdf" target="_blank" rel="noopener" data-l="en">
       <span class="doc">PDF</span>
-      <span><b>Install &amp; user guide (English PDF, 18 pages)</b><small>Step by step with screenshots — from download to uninstall</small></span>
+      <span><b>Install &amp; user guide (PDF, 18 pages)</b><small>Step by step with screenshots — from download to uninstall · Easy to send to a friend</small></span>
       <span class="go">Open →</span>
     </a>
   </section>
 
   <section class="reveal" id="notice">
     <div class="kicker">Good to know</div>
-    <h2>알아 두세요</h2>
-    <ol class="steps">
+    <h2 data-l="ko">알아 두세요</h2>
+    <h2 data-l="en">Good to know</h2>
+    <ol class="steps" data-l="ko">
       <li><b>무료 · 오픈소스</b> — Desktop Planner는 무료로 배포되고 코드가 모두 공개돼 있어요(<a href="https://github.com/bylhn/desktop-planner/blob/main/LICENSE">MIT 라이선스</a>). 필요한 기능은 직접 추가해서 쓰셔도 되고, <a href="https://github.com/bylhn/desktop-planner/issues">GitHub</a>에 제안해 주시면 다음 버전에 반영할 수 있어요.</li>
       <li><b>직접 고친 기능과 업데이트</b> — 설치된 앱 파일을 직접 고치면 업데이트 때 새 파일로 덮어써져 사라져요. 고쳐 쓰고 싶다면 저장소를 포크해서 직접 빌드하고, 새 버전은 GitHub에서 가져와(merge) 합치세요. 업데이트로 화면이나 코드 구조가 바뀌면 직접 추가한 기능이 맞지 않을 수 있고, 이 부분은 보장해 드리기 어려워요.</li>
       <li><b>내 기록은 안전해요</b> — 할 일·루틴 기록과 백업은 앱과 따로 저장돼서, 업데이트해도 지워지지 않아요.</li>
       <li><b>업데이트 안 할 권리</b> — 새 버전은 기본적으로 알아서 받아지지만, ⚙ 설정 → <b>자동 업데이트 → 끄기 (알림만)</b>을 고르면 알려만 주고, 받기·설치는 직접 눌렀을 때만 해요.</li>
       <li><b>코드 서명 없음</b> — 개인 프로젝트라 설치할 때 Windows가 "PC 보호" 경고를 띄울 수 있어요. <b>추가 정보 → 실행</b>을 누르면 돼요.</li>
     </ol>
-  </section>
-
-  <section class="reveal">
-    <div class="kicker">In English</div>
-    <h2>Desktop Planner, in short</h2>
-    <p class="en"><b>Desktop Planner</b> is a free, open-source study planner that lives on your Windows desktop: fixed daily routines, per-day to-dos, a progress dashboard, and optional Google Calendar / iCal events — add events (even across several dragged days) from the Month view and they show up on your phone. Ring the 🔔 on any timed event or to-do for a silent Windows reminder a few minutes before it starts. Daily automatic backups and auto-updates included (you can turn automatic updates off in Settings and only be notified). It's free and open source (MIT): add features yourself or suggest them on GitHub — note that edits made directly to the installed app are replaced by updates, so fork the repository if you want to keep your own changes.
-    When you choose <b>Sign in with Google</b>, the app requests <span class="scope">calendar.readonly</span> to display your events, <span class="scope">calendar.events</span> to add the events you type in the Month view (and delete the ones you choose), and <span class="scope">email</span> to show which account is connected. Events and tokens stay on your computer; nothing is sent to the developer or third parties, and no other events are ever changed.
-    Use of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements.
-    See the <a href="privacy.html#en">privacy policy</a> and the <a href="https://github.com/bylhn/desktop-planner/blob/main/GUIDE.en.md">user guide</a>.</p>
+    <ol class="steps" data-l="en">
+      <li><b>Free · open source</b> — Desktop Planner is free and all of its code is public (<a href="https://github.com/bylhn/desktop-planner/blob/main/LICENSE">MIT license</a>). Add the features you need yourself, or suggest them on <a href="https://github.com/bylhn/desktop-planner/issues">GitHub</a> for a future version.</li>
+      <li><b>Your own changes and updates</b> — edits made directly to the installed app's files are overwritten by updates. To keep your own changes, fork the repository, build it yourself and merge new versions from GitHub. Updates may change the screens or code structure so that your additions no longer fit; that can't be guaranteed.</li>
+      <li><b>Your records are safe</b> — your to-do and routine history and backups are stored apart from the app, so updates never erase them.</li>
+      <li><b>Your right not to update</b> — new versions download automatically by default, but choose ⚙ Settings → <b>Automatic updates → Off (notify only)</b> to only be told about them; nothing downloads or installs until you click.</li>
+      <li><b>No code signing</b> — as a personal project, Windows may show a "Windows protected your PC" warning when you install. Click <b>More info → Run anyway</b>.</li>
+    </ol>
   </section>
 
   <div class="final reveal">
-    <h2>오늘부터 바탕화면에 붙여 두세요</h2>
-    <p>설치 1분, 계정 없이 바로 시작.</p>
-    <a class="btn" href="https://github.com/bylhn/desktop-planner/releases/latest/download/DesktopPlanner-Setup.exe">⬇ Windows용 무료 다운로드</a>
+    <h2 data-l="ko">오늘부터 바탕화면에 붙여 두세요</h2>
+    <h2 data-l="en">Pin it to your desktop today</h2>
+    <p data-l="ko">설치 1분, 계정 없이 바로 시작.</p>
+    <p data-l="en">One-minute install. No account needed.</p>
+    <a class="btn" href="https://github.com/bylhn/desktop-planner/releases/latest/download/DesktopPlanner-Setup.exe"><span data-l="ko">⬇ Windows용 무료 다운로드</span><span data-l="en">⬇ Free download for Windows</span></a>
   </div>
 </div>
 
 <footer>
   <div>Desktop Planner · made by <a href="https://github.com/bylhn" style="margin:0">bylhn</a></div>
-  <div style="margin-top:8px"><a href="privacy.html">개인정보처리방침 / Privacy</a><a href="https://github.com/bylhn/desktop-planner">GitHub</a><a href="https://github.com/bylhn/desktop-planner#코드-서명-정책-code-signing-policy">코드 서명 정책 / Code signing policy</a><a href="https://github.com/bylhn/desktop-planner/issues">문의 / Contact</a></div>
+  <div style="margin-top:8px"><a href="privacy.html" data-l="ko">개인정보처리방침</a><a href="privacy.html#en" data-l="en">Privacy</a><a href="https://github.com/bylhn/desktop-planner">GitHub</a><a href="https://github.com/bylhn/desktop-planner#코드-서명-정책-code-signing-policy" data-l="ko">코드 서명 정책</a><a href="https://github.com/bylhn/desktop-planner/blob/main/README.en.md#code-signing-policy" data-l="en">Code signing policy</a><a href="https://github.com/bylhn/desktop-planner/issues"><span data-l="ko">문의</span><span data-l="en">Contact</span></a></div>
 </footer>
 
 <script>
 (function () {
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var fine = matchMedia('(pointer: fine)').matches;
+
+  // ---------- language (KO / EN) ----------
+  var root = document.documentElement, en = function () { return root.lang === 'en'; };
+  var TITLE = { ko: 'Desktop Planner — 바탕화면 스터디 플래너', en: 'Desktop Planner — a study planner pinned to your desktop' };
+  var langCbs = [];
+  function applyLang(l, user) {
+    root.lang = l;
+    if (user) { try { localStorage.setItem('dp-lang', l); } catch (e) {} }
+    document.title = TITLE[l];
+    document.querySelectorAll('.lang-sw button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.set === l)); });
+    document.querySelectorAll('img[data-' + l + ']').forEach(function (im) { var s = im.getAttribute('data-' + l); if (im.getAttribute('src') !== s) im.src = s; });
+    langCbs.forEach(function (cb) { cb(l); });
+  }
+  document.querySelectorAll('.lang-sw button').forEach(function (b) { b.onclick = function () { if (root.lang !== b.dataset.set) applyLang(b.dataset.set, true); }; });
 
   // hero stage follows the pointer
   var stage = document.getElementById('stage');
@@ -438,6 +540,13 @@
     dv.classList.toggle('small', w < 640);
   }
   fitDemo(); addEventListener('resize', fitDemo);
+  // the demo follows the page language (it reloads with its own sample data in that language)
+  var demoBase = df.getAttribute('src');
+  langCbs.push(function (l) {
+    var u = demoBase + '&lang=' + l;
+    if (df.getAttribute('src') !== u) df.setAttribute('src', u);
+    document.getElementById('demoOpen').href = u; document.getElementById('demoBig').href = u;
+  });
   document.getElementById('demoReset').onclick = function () { try { df.contentWindow.postMessage('dp-demo-reset', location.origin); } catch (e) { df.src = df.src; } };
 
   // reveal on scroll
@@ -448,16 +557,23 @@
   var launched = new Date('2026-11-25T11:01:11+09:00');
   function age() {
     var m = Math.max(0, Math.floor((Date.now() - launched) / 60000)), d = Math.floor(m / 1440), h = Math.floor(m % 1440 / 60);
-    document.getElementById('stAge').textContent = d ? d + '일 ' + h + '시간' : h + '시간 ' + (m % 60) + '분';
+    document.getElementById('stAge').textContent = en()
+      ? (d ? d + ' d ' + h + ' h' : h + ' h ' + (m % 60) + ' min')
+      : (d ? d + '일 ' + h + '시간' : h + '시간 ' + (m % 60) + '분');
   }
-  age(); setInterval(age, 60000);
+  age(); setInterval(age, 60000); langCbs.push(age);
 
-  function countUp(el, n, suffix) {
-    if (reduce) { el.textContent = n.toLocaleString('ko-KR') + suffix; return; }
+  var nums = {}, latestTag = '';
+  function fmt(id, v) { return v.toLocaleString(en() ? 'en-US' : 'ko-KR') + (en() ? '' : (id === 'stDl' ? '회' : '개')); }
+  function countUp(id, n) {
+    var el = document.getElementById(id); nums[id] = n;
+    if (reduce) { el.textContent = fmt(id, n); return; }
     var t0 = null;
     (function step(t) { t0 = t0 || t; var p = Math.min((t - t0) / 1200, 1), v = Math.round(n * (1 - Math.pow(1 - p, 3)));
-      el.textContent = v.toLocaleString('ko-KR') + suffix; if (p < 1) requestAnimationFrame(step); })(performance.now());
+      el.textContent = fmt(id, v); if (p < 1) requestAnimationFrame(step); })(performance.now());
   }
+  function showLatest() { if (latestTag) document.getElementById('stLatest').textContent = (en() ? 'Latest ' : '최신 ') + latestTag; }
+  langCbs.push(function () { Object.keys(nums).forEach(function (id) { document.getElementById(id).textContent = fmt(id, nums[id]); }); showLatest(); });
   fetch('https://api.github.com/repos/bylhn/desktop-planner/releases?per_page=100')
     .then(function (r) { if (!r.ok) throw r.status; return r.json(); })
     .then(function (rels) {
@@ -465,13 +581,15 @@
       var dl = 0;
       rels.forEach(function (r) { r.assets.forEach(function (a) { if (/\.exe$/i.test(a.name)) dl += a.download_count; }); });
       var latest = rels.find(function (r) { return !r.prerelease; });
-      if (latest) document.getElementById('stLatest').textContent = '최신 ' + latest.tag_name;
+      if (latest) { latestTag = latest.tag_name; showLatest(); }
       var box = document.getElementById('stats'), done = false;
-      function go() { if (done) return; done = true; countUp(document.getElementById('stDl'), dl, '회'); countUp(document.getElementById('stRel'), rels.length, '개'); }
+      function go() { if (done) return; done = true; countUp('stDl', dl); countUp('stRel', rels.length); }
       if (box.classList.contains('in')) go();
       else new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { go(); o.disconnect(); } }, { threshold: .3 }).observe(box);
     })
     .catch(function () { /* keep the dashes */ });
+
+  applyLang(root.lang, false);
 })();
 </script>
 </body>

@@ -7,7 +7,9 @@
   var shift = function (n) { var d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + n); return dayKey(d); };
   var parse = function (k) { var p = k.split('-'); return new Date(+p[0], p[1] - 1, +p[2], 12); };
   var uid = function () { return Math.random().toString(36).slice(2, 10); };
-  var ko = (navigator.language || '').toLowerCase().indexOf('ko') === 0;
+  // ?lang=ko|en (set by the homepage's KO/EN switch) wins over the browser language.
+  var qLang = (location.search.match(/[?&]lang=(ko|en)/) || [])[1];
+  var ko = qLang ? qLang === 'ko' : (navigator.language || '').toLowerCase().indexOf('ko') === 0;
   var L = function (k, e) { return ko ? k : e; };
 
   function seed() {
@@ -64,7 +66,9 @@
 
   var db;
   try { db = JSON.parse(localStorage.getItem(KEY)); } catch (e) { db = null; }
-  if (!db || !db.settings) db = seed();
+  // sample data is written in one language; start fresh when the homepage switches language
+  if (!db || !db.settings || (qLang && db.seedLang !== qLang)) { db = seed(); db.seedLang = ko ? 'ko' : 'en'; }
+  if (qLang) db.settings.lang = qLang;
   var save = function () { try { localStorage.setItem(KEY, JSON.stringify(db)); } catch (e) {} };
   save();
 
