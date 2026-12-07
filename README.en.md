@@ -53,7 +53,7 @@ Check off fixed daily routines and each day's to-dos, and look back on your prog
 | Move / resize | Click 🔒 to unlock → drag the top bar to move, drag an edge to resize → lock again |
 | Add a fixed routine | Click **Edit** next to **Fixed routines** → type it, pick weekdays (none = every day) |
 | Add a to-do | Type in the box at the bottom and press Enter. A leading time sorts it: `07:00 Wake up` or `7am Wake up` |
-| Edit / delete | Double-click the text to edit; hover and click ✕ to delete |
+| Edit / delete / copy | Hover: ✎ to edit (or double-click), ✕ to delete, ⧉ to copy to another day |
 | See another day | ◀ ▶ at the top, or click a date in the mini calendar |
 | Dashboard | Toggle **📊 Dashboard** at the bottom-right (Esc also closes it) |
 | Google Calendar | ⚙ Settings → **Sign in with Google** → choose your account and allow |

@@ -58,7 +58,7 @@ A checklist that comes back every day, or only on weekdays you choose — great 
 - **Weekdays:** pick weekday buttons before adding to show it only on those days. None selected = every day.
 - **Time:** start with a time (`07:00 Wake up`) to sort by time.
 - **Check:** click the circle. Each new day starts unchecked.
-- **Edit / delete:** double-click the text to edit; click ✕ in edit mode to delete. **Past history is kept** when you delete one.
+- **Edit / delete:** in edit mode, click ✎ (or double-click the text) to edit and ✕ to delete. **Past history is kept** when you delete one.
 
 ## 4. Today's to-dos
 
@@ -66,7 +66,7 @@ One-off tasks for a given day. Type in the box at the bottom and press **Enter**
 
 - **Times:** `14:00 Prep for meeting`, `2pm Gym`, `2:30pm Submit` all work.
 - **Check:** click the square to mark it done.
-- **Edit / delete:** double-click to edit; hover and click ✕ to delete.
+- **Edit / delete:** hover and click ✎ (or double-click) to edit, ✕ to delete.
 - **Plan ahead:** move to another day with ◀ ▶ or the mini calendar, then add.
 - **Carry over:** ⚙ Settings → **Move unfinished past to-dos to today**.
 

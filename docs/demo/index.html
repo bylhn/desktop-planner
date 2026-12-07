@@ -106,6 +106,15 @@
   .item .del { opacity: 0; color: var(--ink-soft); width: 22px; height: 22px; border-radius: 6px; flex: none; }
   .item:hover .del { opacity: 1; }
   .item .del:hover { background: var(--chip); color: var(--sun); }
+  .item .ed, .item .cp { opacity: 0; color: var(--ink-soft); width: 22px; height: 22px; border-radius: 6px; flex: none; font-size: 12px; }
+  .item:hover .ed, .item:hover .cp { opacity: 1; }
+  .item .ed:hover, .item .cp:hover { background: var(--chip); color: var(--accent); }
+  .item .txt { user-select: text; }
+  .copybox { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 6px 6px 34px; padding: 6px; border-radius: 10px; background: rgba(var(--accent-rgb), 0.08); }
+  .copybox button { padding: 4px 10px; border-radius: 8px; font-size: 12px; background: var(--chip); }
+  .copybox .go { background: var(--accent); color: #fff; font-weight: 600; }
+  .copybox input[type=date] { border: 0; outline: 0; border-radius: 8px; background: rgba(var(--base), 0.6); color: inherit; font: inherit; font-size: 12px; padding: 3px 6px; }
+  .copymsg { font-size: 11.5px; color: var(--accent); padding: 2px 6px 4px 34px; }
   /* reminder bell: hidden until hover, stays visible (accent) once turned on */
   .bell { opacity: 0; width: 22px; height: 22px; border-radius: 6px; flex: none; color: var(--ink-soft); display: inline-flex; align-items: center; justify-content: center; }
   .bell svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
@@ -470,7 +479,7 @@
   </section>
 </main>
 
-<script src="demo-api.js?v=1.5.4"></script>
+<script src="demo-api.js?v=1.5.5"></script>
 <script>
 /* ---------- i18n ---------- */
 const MON_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -498,7 +507,7 @@ const STR = {
     tips: [
       ['📌', '바탕화면에 붙어 있어요', '다른 창 뒤, 바탕화면에 늘 떠 있어요. 바탕화면의 <b style="display:inline">Desktop Planner</b> 아이콘이나 트레이 아이콘을 누르면 잠깐 앞으로 나와요. <code>⊞ 윈도우 키 + D</code>(바탕화면 보기)로도 볼 수 있어요. 🔒 잠금을 풀면 위쪽을 끌어 옮기고 모서리로 크기를 바꿀 수 있어요.'],
       ['🔁', '고정 루틴', '"고정 루틴" 옆 <b style="display:inline">편집</b>을 눌러 매일(또는 정한 요일마다) 반복할 일을 추가하세요. 날마다 새로 체크해요.'],
-      ['✅', '오늘의 할 일', '그날만 할 일을 쓰고 Enter. <code>14:00 회의 준비</code>처럼 시간을 앞에 쓰면 시간순으로 정렬돼요. 더블클릭하면 수정돼요.'],
+      ['✅', '오늘의 할 일', '그날만 할 일을 쓰고 Enter. <code>14:00 회의 준비</code>처럼 시간을 앞에 쓰면 시간순으로 정렬돼요. 마우스를 올리면 나오는 ✎로 수정, ⧉로 다른 날짜에 복사해요.'],
       ['📅', '캘린더 연동', '⚙ 설정에서 <b style="display:inline">Google로 로그인</b>하거나 iCal 주소를 넣으면 일정이 함께 보여요. <b style="display:inline">달력</b> 화면에서 날짜를 누르고 <code>14:00 회의</code>처럼 쓰면 구글 캘린더(폰)에도 등록돼요.'],
       ['🗓️', '달력 화면', '맨 위 <b style="display:inline">달력</b>에서 날짜를 <b style="display:inline">한 번</b> 누르면 그날 일정이 아래에 나와서 스크롤해 볼 수 있고, 날짜 옆 <b style="display:inline">할 일</b> 버튼으로 그날 할 일도 펼쳐 볼 수 있어요. 같은 날짜를 다시 누르면 닫히고, <b style="display:inline">두 번</b> 누르면 하루 화면으로 가요. 여러 날짜를 <b style="display:inline">끌어서</b> 고르면 일정을 한 번에 등록해요.'],
       ['📊', '대시보드', '오른쪽 아래 토글을 켜면 연속 완수 일수, 30일 달성률 그래프, 루틴별 달성률을 볼 수 있어요.'],
@@ -529,7 +538,7 @@ const STR = {
     completion: '달성률', upcoming: '다가오는 일정', dashboard: '📊 대시보드',
     myRecord: '나의 기록', closeEsc: '닫기 (Esc)', curStreak: '현재 연속 완수', bestStreak: '최장 연속 완수',
     avg30: '최근 30일 평균 달성률', full30: '최근 30일 완수한 날', chart30: '최근 30일 달성률', heat20: '최근 20주 기록', perRoutine: '루틴별 달성률 (최근 30일)',
-    allDay: '종일', everyDay: '매일', del: '삭제', unlock: '잠금 해제 (이동/크기 조절)', lock: '위치 잠그기',
+    allDay: '종일', everyDay: '매일', del: '삭제', editTip: '수정 (더블클릭도 돼요)', copyTip: '다른 날짜로 복사', copyNext: (d) => `다음 날 (${d})`, copyGo: '복사', copyCancel: '취소', copied: (d) => `${d}에 복사했어요`, unlock: '잠금 해제 (이동/크기 조절)', lock: '위치 잠그기',
     when: (diff) => diff === 0 ? '오늘' : diff === 1 ? '내일' : diff === -1 ? '어제' : diff > 0 ? `${diff}일 후` : `${-diff}일 전`,
     sumEmpty: (w) => `${w}은 비어 있어요`, sumAll: (w) => `${w} 전부 완수! 🎉`, sumLeft: (w, n) => `${w} ${n}개 남았어요`,
     sumSub: (rd, rt, td, tt) => `루틴 ${rd}/${rt} · 할 일 ${td}/${tt}`,
@@ -562,7 +571,7 @@ const STR = {
     tips: [
       ['📌', 'Lives on your desktop', 'It sits on your desktop, behind other windows. Click the <b style="display:inline">Desktop Planner</b> desktop icon or the tray icon to bring it to the front for a moment, or press <code>⊞ Windows key + D</code> (Show desktop). Unlock 🔒 to drag the top bar to move it, or drag an edge to resize.'],
       ['🔁', 'Fixed routines', 'Click <b style="display:inline">Edit</b> next to "Fixed routines" to add things you repeat every day (or on chosen weekdays). They reset each day.'],
-      ['✅', "Today's to-dos", 'Type a one-off task and press Enter. Start with a time like <code>14:00 Prep</code> or <code>2pm Prep</code> to sort by time. Double-click to edit.'],
+      ['✅', "Today's to-dos", 'Type a one-off task and press Enter. Start with a time like <code>14:00 Prep</code> or <code>2pm Prep</code> to sort by time. Hover for ✎ to edit and ⧉ to copy it to another day.'],
       ['📅', 'Calendars', 'In ⚙ Settings, <b style="display:inline">Sign in with Google</b> or add an iCal link to see your events here. In <b style="display:inline">Month</b> view, click a date and type <code>14:00 Meeting</code> to add it to Google Calendar (and your phone).'],
       ['🗓️', 'Month view', 'In <b style="display:inline">Month</b>, click a date <b style="display:inline">once</b> to see that day\'s events below (scrollable) and use the <b style="display:inline">To-dos</b> button next to the date to show its to-dos; click it again to close. <b style="display:inline">Double-click</b> to jump to that day, or <b style="display:inline">drag</b> across dates to add an event to all of them.'],
       ['📊', 'Dashboard', 'Flip the toggle at the bottom-right for streaks, a 30-day completion chart and per-routine rates.'],
@@ -593,7 +602,7 @@ const STR = {
     completion: 'Done', upcoming: 'Upcoming', dashboard: '📊 Dashboard',
     myRecord: 'My progress', closeEsc: 'Close (Esc)', curStreak: 'Current streak', bestStreak: 'Longest streak',
     avg30: '30-day average', full30: 'Perfect days (30 days)', chart30: 'Completion, last 30 days', heat20: 'Last 20 weeks', perRoutine: 'By routine (last 30 days)',
-    allDay: 'All day', everyDay: 'Daily', del: 'Delete', unlock: 'Unlock (move / resize)', lock: 'Lock position',
+    allDay: 'All day', everyDay: 'Daily', del: 'Delete', editTip: 'Edit (or double-click)', copyTip: 'Copy to another day', copyNext: (d) => `Next day (${d})`, copyGo: 'Copy', copyCancel: 'Cancel', copied: (d) => `Copied to ${d}`, unlock: 'Unlock (move / resize)', lock: 'Lock position',
     when: (diff) => diff === 0 ? 'Today' : diff === 1 ? 'Tomorrow' : diff === -1 ? 'Yesterday' : diff > 0 ? `In ${diff} days` : `${-diff} days ago`,
     sumEmpty: (w) => `${w}: nothing planned`, sumAll: (w) => `${w}: all done! 🎉`, sumLeft: (w, n) => `${w}: ${n} left`,
     sumSub: (rd, rt, td, tt) => `Routines ${rd}/${rt} · To-dos ${td}/${tt}`,
@@ -872,7 +881,7 @@ function renderDay() {
       ${r.time ? `<span class="time">${r.time}</span>` : ''}
       <span class="txt" data-act="edit">${esc(r.text)}</span>
       <span class="days">${dayTxt}</span>
-      ${editingRoutines ? `<button class="del" data-act="del" title="${t('del')}">✕</button>` : ''}</div>`;
+      ${editingRoutines ? `<button class="ed" data-act="pen" title="${t('editTip')}">✎</button><button class="del" data-act="del" title="${t('del')}">✕</button>` : ''}</div>`;
   }).join('') : `<div class="empty">${editingRoutines ? t('routinesEmptyEdit') : t('routinesEmpty')}</div>`;
 
   rl.querySelectorAll('.item[data-rid]').forEach((row) => {
@@ -892,7 +901,10 @@ function renderDay() {
       if (used || (r.createdAt && r.createdAt < today)) r.deletedAt = today; else routines = routines.filter((x) => x.id !== id);
       persist(); render();
     };
-    row.querySelector('[data-act=edit]').ondblclick = () => startEdit(row, (r.time ? r.time + ' ' : '') + r.text, (v) => Object.assign(r, splitTime(v)));
+    const editR = () => startEdit(row, (r.time ? r.time + ' ' : '') + r.text, (v) => Object.assign(r, splitTime(v)));
+    row.querySelector('[data-act=edit]').ondblclick = editR;
+    const pen = row.querySelector('[data-act=pen]');
+    if (pen) pen.onclick = editR;
   });
 
   $('dayPick').innerHTML = DOW.map((n, i) => `<button data-i="${i}" class="${newRoutineDays.includes(i) ? 'on' : ''}">${n}</button>`).join('');
@@ -912,8 +924,11 @@ function renderDay() {
       ${it.time ? `<span class="time">${it.time}</span>` : ''}
       <span class="txt" data-act="edit">${esc(it.text)}</span>
       ${it.time && !it.done ? bellBtn(it.remind, 'data-act="bell"') : ''}
-      <button class="del" data-act="del" title="${t('del')}">✕</button></div>`).join('')
+      <button class="cp" data-act="copy" title="${t('copyTip')}">⧉</button>
+      <button class="ed" data-act="pen" title="${t('editTip')}">✎</button>
+      <button class="del" data-act="del" title="${t('del')}">✕</button></div>${copyingId === it.id ? copyBoxHtml() : ''}${copyMsg && copyMsg.id === it.id ? `<div class="copymsg">${esc(copyMsg.text)}</div>` : ''}`).join('')
     : `<div class="empty">${t('todosEmpty')}</div>`;
+  wireCopyBox(tl);
   tl.querySelectorAll('.item[data-id]').forEach((row) => {
     const id = row.dataset.id;
     const t = todos[selected].find((x) => x.id === id);
@@ -925,7 +940,10 @@ function renderDay() {
       if (!todos[selected].length) delete todos[selected];
       persist(); render();
     };
-    row.querySelector('[data-act=edit]').ondblclick = () => startEdit(row, (t.time ? t.time + ' ' : '') + t.text, (v) => Object.assign(t, splitTime(v)));
+    const editT = () => startEdit(row, (t.time ? t.time + ' ' : '') + t.text, (v) => Object.assign(t, splitTime(v)));
+    row.querySelector('[data-act=edit]').ondblclick = editT;
+    row.querySelector('[data-act=pen]').onclick = editT;
+    row.querySelector('[data-act=copy]').onclick = () => { copyingId = copyingId === id ? null : id; copyMsg = null; render(); };
   });
 
   // calendar events for this day (read-only)
@@ -937,6 +955,37 @@ function renderDay() {
     return `<div class="ev${past ? ' past' : ''}" title="${t('evTip')}"><i class="cb" style="background:${calColor(e.cal)}"></i><span class="et">${evTime(e)}</span><span class="en">${esc(e.title)}</span>${!e.allDay && !e.cont && !past ? bellBtn(evRemOn(e), `data-ei="${evs.indexOf(e)}"`) : ''}</div>`;
   }).join('');
   $('evList').querySelectorAll('[data-ei]').forEach((b) => b.onclick = () => { toggleEvRem(evs[+b.dataset.ei]); persist(); render(); });
+}
+
+/* ---------- copy a to-do to another day ---------- */
+let copyingId = null;   // to-do whose copy box is open
+let copyMsg = null;     // { id, text } short "copied" note under that to-do
+const shortDate = (k) => { const d = parseKey(k); return `${d.getMonth() + 1}/${d.getDate()}`; };
+function nextKey(k) { const d = parseKey(k); d.setDate(d.getDate() + 1); return keyOf(d); }
+function copyBoxHtml() {
+  const nk = nextKey(selected);
+  return `<div class="copybox"><button class="go" data-cp="next">${t('copyNext', shortDate(nk))}</button>
+    <input type="date" data-cp="date" value="${nk}"><button data-cp="pick">${t('copyGo')}</button>
+    <button data-cp="cancel">${t('copyCancel')}</button></div>`;
+}
+function copyTodoTo(k) {
+  const src = (todos[selected] || []).find((x) => x.id === copyingId);
+  if (!src || !/^\d{4}-\d{2}-\d{2}$/.test(k)) return;
+  const it = { id: uid(), text: src.text, time: src.time, done: false };
+  if (src.remind && src.time) it.remind = true;
+  (todos[k] = todos[k] || []).push(it);
+  copyMsg = { id: copyingId, text: t('copied', shortDate(k)) };
+  const shownId = copyingId;
+  copyingId = null;
+  persist(); render();
+  setTimeout(() => { if (copyMsg && copyMsg.id === shownId) { copyMsg = null; render(); } }, 2500);
+}
+function wireCopyBox(root) {
+  const box = root.querySelector('.copybox');
+  if (!box) return;
+  box.querySelector('[data-cp=next]').onclick = () => copyTodoTo(nextKey(selected));
+  box.querySelector('[data-cp=pick]').onclick = () => copyTodoTo(box.querySelector('[data-cp=date]').value);
+  box.querySelector('[data-cp=cancel]').onclick = () => { copyingId = null; render(); };
 }
 
 function startEdit(row, text, apply) {
