@@ -18,6 +18,7 @@ contextBridge.exposeInMainWorld('planner', {
   onUpdate: (cb) => ipcRenderer.on('update-state', (_e, s) => cb(s)),
   openLink: (key) => ipcRenderer.send('open-link', key),
   onGotoDay: (cb) => ipcRenderer.on('goto-day', (_e, k) => cb(k)),
+  onPeek: (cb) => ipcRenderer.on('peek', (_e, on) => cb(on)),
   googleLogin: () => ipcRenderer.invoke('google-login'),
   googleLogout: () => ipcRenderer.invoke('google-logout'),
   googleToggle: (id, on) => ipcRenderer.invoke('google-toggle', id, on),

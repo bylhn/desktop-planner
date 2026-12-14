@@ -223,6 +223,7 @@ function bringToFront() {
   if (!win.isVisible()) win.showInactive();
   ensureOnScreen();
   peeking = true;
+  win.webContents.send('peek', true); // in front of other windows: shown almost opaque so it stays readable
   win.setAlwaysOnTop(true);
   win.show();
   win.focus();
@@ -248,6 +249,7 @@ function iconClick() {
 function endPeek() {
   if (!peeking || !win || win.isDestroyed()) return;
   peeking = false;
+  win.webContents.send('peek', false); // back on the desktop: the user's own transparency again
   win.setAlwaysOnTop(false);
   pinBottom();
 }
